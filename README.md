@@ -23,14 +23,18 @@ _An example GUI application built with clay_
 Download or clone clay.h and include it after defining `CLAY_IMPLEMENTATION` in one file.
 
 ```C
+//---------------header area----------------------------------------
 // Must be defined in one file, _before_ #include "clay.h"
 #define CLAY_IMPLEMENTATION
 #include "../../clay.h"
-
+//---------------end of header area----------------------------------
+//---------------definations and variable declaration----------------
 const Clay_Color COLOR_LIGHT = (Clay_Color) {224, 215, 210, 255};
 const Clay_Color COLOR_RED = (Clay_Color) {168, 66, 28, 255};
 const Clay_Color COLOR_ORANGE = (Clay_Color) {225, 138, 50, 255};
 
+//---------------end of definations and variable declaration----------
+//---------------function declerations---------------------------------
 void HandleClayErrors(Clay_ErrorData errorData) {
     // See the Clay_ErrorData struct for more information
     printf("%s", errorData.errorText.chars);
@@ -64,6 +68,7 @@ void SidebarItemComponent() {
     }
 }
 
+//-----------------end of fundtion decleraions-----------------
 int main() {
     // Note: malloc is only used here as an example, any allocator that provides
     // a pointer to addressable memory of at least totalMemorySize will work
